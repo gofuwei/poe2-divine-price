@@ -18,23 +18,24 @@
 <line x1="80" y1="355" x2="930" y2="355" stroke="#9ca3af" stroke-width="1"/>
 <line x1="80.0" y1="355" x2="80.0" y2="360" stroke="#9ca3af"/>
 <text x="80.0" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 11:30</text>
-<line x1="503.4" y1="355" x2="503.4" y2="360" stroke="#9ca3af"/>
-<text x="503.4" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 12:21</text>
+<line x1="544.2" y1="355" x2="544.2" y2="360" stroke="#9ca3af"/>
+<text x="544.2" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 12:31</text>
 <line x1="930.0" y1="355" x2="930.0" y2="360" stroke="#9ca3af"/>
-<text x="930.0" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 13:11</text>
-<polygon points="80.0,355.0 80.0,161.4 171.2,225.0 252.3,208.7 336.3,325.5 419.5,206.9 503.4,186.4 588.3,165.9 671.9,154.5 756.9,80.2 844.0,80.2 930.0,79.5 930.0,355.0" fill="#3b82f6" fill-opacity="0.10"/>
-<polyline points="80.0,161.4 171.2,225.0 252.3,208.7 336.3,325.5 419.5,206.9 503.4,186.4 588.3,165.9 671.9,154.5 756.9,80.2 844.0,80.2 930.0,79.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="930.0" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 13:21</text>
+<polygon points="80.0,355.0 80.0,161.4 163.3,225.0 237.4,208.7 314.1,325.5 390.1,206.9 466.7,186.4 544.2,165.9 620.6,154.5 698.2,80.2 777.8,80.2 856.3,79.5 930.0,114.5 930.0,355.0" fill="#3b82f6" fill-opacity="0.10"/>
+<polyline points="80.0,161.4 163.3,225.0 237.4,208.7 314.1,325.5 390.1,206.9 466.7,186.4 544.2,165.9 620.6,154.5 698.2,80.2 777.8,80.2 856.3,79.5 930.0,114.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="80.0" cy="161.4" r="2.8" fill="#2563eb"/>
-<circle cx="171.2" cy="225.0" r="2.8" fill="#2563eb"/>
-<circle cx="252.3" cy="208.7" r="2.8" fill="#2563eb"/>
-<circle cx="336.3" cy="325.5" r="2.8" fill="#2563eb"/>
-<circle cx="419.5" cy="206.9" r="2.8" fill="#2563eb"/>
-<circle cx="503.4" cy="186.4" r="2.8" fill="#2563eb"/>
-<circle cx="588.3" cy="165.9" r="2.8" fill="#2563eb"/>
-<circle cx="671.9" cy="154.5" r="2.8" fill="#2563eb"/>
-<circle cx="756.9" cy="80.2" r="2.8" fill="#2563eb"/>
-<circle cx="844.0" cy="80.2" r="2.8" fill="#2563eb"/>
-<circle cx="930.0" cy="79.5" r="2.8" fill="#2563eb"/>
-<circle cx="930.0" cy="79.5" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
-<text x="920.0" y="67.5" text-anchor="end" font-size="12" font-weight="600" fill="#dc2626">最新：1个 = 0.233019 元</text>
+<circle cx="163.3" cy="225.0" r="2.8" fill="#2563eb"/>
+<circle cx="237.4" cy="208.7" r="2.8" fill="#2563eb"/>
+<circle cx="314.1" cy="325.5" r="2.8" fill="#2563eb"/>
+<circle cx="390.1" cy="206.9" r="2.8" fill="#2563eb"/>
+<circle cx="466.7" cy="186.4" r="2.8" fill="#2563eb"/>
+<circle cx="544.2" cy="165.9" r="2.8" fill="#2563eb"/>
+<circle cx="620.6" cy="154.5" r="2.8" fill="#2563eb"/>
+<circle cx="698.2" cy="80.2" r="2.8" fill="#2563eb"/>
+<circle cx="777.8" cy="80.2" r="2.8" fill="#2563eb"/>
+<circle cx="856.3" cy="79.5" r="2.8" fill="#2563eb"/>
+<circle cx="930.0" cy="114.5" r="2.8" fill="#2563eb"/>
+<circle cx="930.0" cy="114.5" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+<text x="920.0" y="102.5" text-anchor="end" font-size="12" font-weight="600" fill="#dc2626">最新：1个 = 0.232202 元</text>
 </svg>
