@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DD373 · PoE2 国际服赛季 · 神圣石收购价</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f6f8fb;
+      color: #111827;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    .sub { color: #6b7280; font-size: 14px; margin-bottom: 22px; line-height: 1.6; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card .label { color: #6b7280; font-size: 12px; margin-bottom: 6px; }
+    .card .value { font-size: 20px; font-weight: 700; color: #2563eb; word-break: break-all; }
+    .card .value.small { font-size: 15px; color: #111827; }
+    .status {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #6b7280;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .status .error { color: #dc2626; font-weight: 600; }
+    .chart-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px 18px 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chart-title { font-size: 17px; font-weight: 700; }
+    .chart-sub { color: #6b7280; font-size: 12px; margin-top: 4px; line-height: 1.6; }
+    .chart-latest {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chart-box { position: relative; height: 340px; }
+    @media (max-width: 820px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .chart-box { height: 300px; }
+    }
+    @media (max-width: 520px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>DD373 · PoE2 国际服赛季 · 神圣石最高收购价</h1>
+    <div class="sub">
+      每次定时抓取记录一个点；同一天内的抓取点连成一条曲线；跨天后自动新开一张图。单位：1个神圣石 = 多少人民币。
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="label">最新价格（1个 = 元）</div>
+        <div class="value" id="latestPrice">加载中…</div>
+      </div>
+      <div class="card">
+        <div class="label">最新抓取日期</div>
+        <div class="value small" id="latestDate">—</div>
+      </div>
+      <div class="card">
+        <div class="label">总记录点数</div>
+        <div class="value small" id="totalPoints">—</div>
+      </div>
+      <div class="card">
+        <div class="label">已记录天数</div>
+        <div class="value small" id="totalDays">—</div>
+      </div>
+    </div>
+
+    <div class="status" id="status">加载中…</div>
+    <div id="charts"></div>
+  </div>
+
+  <script>
+    const latestPriceEl = document.getElementById('latestPrice');
+    const latestDateEl = document.getElementById('latestDate');
+    const totalPointsEl = document.getElementById('totalPoints');
+    const totalDaysEl = document.getElementById('totalDays');
+    const statusEl = document.getElementById('status');
+    const chartsEl = document.getElementById('charts');
+
+    const charts = [];
+
+    function toBeijingTimeLabel(item) {
+      if (item.time && String(item.time).length >= 16) {
+        return String(item.time).slice(11, 16);
+      }
+      if (item.ts) {
+        const d = new Date((Number(item.ts) + 8 * 3600) * 1000);
+        return d.toISOString().slice(11, 16);
+      }
+      return '';
+    }
+
+    function toDateKey(item) {
+      if (item.date) return String(item.date);
+      if (item.time) return String(item.time).slice(0, 10);
+      if (item.ts) {
+        const d = new Date((Number(item.ts) + 8 * 3600) * 1000);
+        return d.toISOString().slice(0, 10);
+      }
+      return '';
+    }
+
+    function groupByDay(history) {
+      const map = new Map();
+
+      history.forEach(item => {
+        if (item.price == null) return;
+        const price = Number(item.price);
+        if (!Number.isFinite(price)) return;
+
+        const date = toDateKey(item);
+        if (!date) return;
+
+        let ts = Number(item.ts);
+        if (!Number.isFinite(ts)) {
+          const parsed = Date.parse(item.time || '');
+          ts = Number.isFinite(parsed) ? Math.floor(parsed / 1000) : 0;
+        }
+
+        if (!map.has(date)) map.set(date, []);
+        map.get(date).push({
+          ts,
+          time: item.time || '',
+          price,
+          label: toBeijingTimeLabel(item)
+        });
+      });
+
+      const days = Array.from(map.entries()).map(([date, points]) => {
+        points.sort((a, b) => a.ts - b.ts);
+        const prices = points.map(p => p.price);
+        return {
+          date,
+          points,
+          max: Math.max(...prices),
+          min: Math.min(...prices),
+          last: points[points.length - 1]
+        };
+      });
+
+      days.sort((a, b) => b.date.localeCompare(a.date));
+      return days;
+    }
+
+    function renderDayChart(dayData) {
+      const section = document.createElement('section');
+      section.className = 'chart-card';
+
+      const head = document.createElement('div');
+      head.className = 'chart-head';
+
+      const left = document.createElement('div');
+      const title = document.createElement('div');
+      title.className = 'chart-title';
+      title.textContent = dayData.date;
+
+      const sub = document.createElement('div');
+      sub.className = 'chart-sub';
+      sub.textContent = `当天 ${dayData.points.length} 个抓取点 · 最高 ${dayData.max.toFixed(6)} 元 · 最低 ${dayData.min.toFixed(6)} 元`;
+
+      left.appendChild(title);
+      left.appendChild(sub);
+
+      const latest = document.createElement('div');
+      latest.className = 'chart-latest';
+      latest.textContent = `当天最后：1个 = ${dayData.last.price.toFixed(6)} 元（${dayData.last.label || '—'}）`;
+
+      head.appendChild(left);
+      head.appendChild(latest);
+
+      const box = document.createElement('div');
+      box.className = 'chart-box';
+      const canvas = document.createElement('canvas');
+      box.appendChild(canvas);
+
+      section.appendChild(head);
+      section.appendChild(box);
+      chartsEl.appendChild(section);
+
+      const labels = dayData.points.map(p => p.label || '—');
+      const data = dayData.points.map(p => p.price);
+      const showPoints = dayData.points.length <= 40;
+
+      const ctx = canvas.getContext('2d');
+      const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: `${dayData.date} 收购价（1个 = 元）`,
+            data,
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.10)',
+            fill: true,
+            tension: 0.25,
+            borderWidth: 2.2,
+            pointRadius: showPoints ? 2.8 : 0,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#2563eb',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#374151' } },
+            tooltip: {
+              backgroundColor: '#111827',
+              titleColor: '#ffffff',
+              bodyColor: '#ffffff',
+              callbacks: {
+                title: (items) => {
+                  const i = items[0].dataIndex;
+                  const p = dayData.points[i];
+                  return `${dayData.date} ${p.label || ''}`.trim();
+                },
+                label: (ctx) => {
+                  const v = Number(ctx.parsed.y);
+                  return ` 1个 = ${v.toFixed(6)} 元`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: '当天抓取时刻（北京时间）', color: '#6b7280' },
+              ticks: { color: '#6b7280', maxTicksLimit: 12 },
+              grid: { color: 'rgba(107, 114, 128, 0.08)' }
+            },
+            y: {
+              beginAtZero: false,
+              title: { display: true, text: '元 / 个', color: '#6b7280' },
+              ticks: {
+                color: '#6b7280',
+                callback: (v) => Number(v).toFixed(6)
+              },
+              grid: { color: 'rgba(107, 114, 128, 0.10)' }
+            }
+          }
+        }
+      });
+
+      charts.push(chart);
+    }
+
+    async function main() {
+      try {
+        const [historyResp, dataResp] = await Promise.all([
+          fetch('./history.json', { cache: 'no-store' }),
+          fetch('./data.json', { cache: 'no-store' }).catch(() => null)
+        ]);
+
+        if (!historyResp.ok) throw new Error(`history.json HTTP ${historyResp.status}`);
+        const history = await historyResp.json();
+
+        if (!Array.isArray(history) || history.length === 0) {
+          latestPriceEl.textContent = '暂无数据';
+          latestDateEl.textContent = '—';
+          totalPointsEl.textContent = '0';
+          totalDaysEl.textContent = '0';
+          statusEl.textContent = 'history.json 为空，等待首次抓取完成。';
+          return;
+        }
+
+        const days = groupByDay(history);
+        if (days.length === 0) throw new Error('history.json 中没有有效价格');
+
+        const newestDay = days[0];
+        latestPriceEl.textContent = `${newestDay.last.price.toFixed(6)} 元`;
+        latestDateEl.textContent = newestDay.date;
+        totalPointsEl.textContent = `${history.length} 个`;
+        totalDaysEl.textContent = `${days.length} 天`;
+
+        let failedNote = '';
+        if (dataResp && dataResp.ok) {
+          try {
+            const data = await dataResp.json();
+            if (data && Array.isArray(data.errors) && data.errors.length > 0) {
+              failedNote = `<span class="error">最近一次抓取失败：${data.errors.join('；')}</span><br>`;
+            }
+          } catch (_) {}
+        }
+
+        statusEl.innerHTML =
+          `${failedNote}` +
+          `每个点 = 一次定时抓取；同一天的点连成一条曲线，跨天后自动新开一张图。当前共 ${days.length} 天 / ${history.length} 个点。`;
+
+        charts.forEach(c => c.destroy());
+        charts.length = 0;
+        chartsEl.innerHTML = '';
+
+        days.forEach(renderDayChart);
+
+      } catch (err) {
+        console.error(err);
+        latestPriceEl.textContent = '加载失败';
+        statusEl.innerHTML = `<span class="error">错误：${err.message}</span>。请确认 history.json 已在仓库根目录，且 GitHub Pages 已启用。`;
+      }
+    }
+
+    main();
+  </script>
+</body>
+</html>
