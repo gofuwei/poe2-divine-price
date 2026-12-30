@@ -18,31 +18,32 @@
 <line x1="80" y1="355" x2="930" y2="355" stroke="#9ca3af" stroke-width="1"/>
 <line x1="80.0" y1="355" x2="80.0" y2="360" stroke="#9ca3af"/>
 <text x="80.0" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 11:30</text>
-<line x1="506.5" y1="355" x2="506.5" y2="360" stroke="#9ca3af"/>
-<text x="506.5" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 13:01</text>
+<line x1="530.2" y1="355" x2="530.2" y2="360" stroke="#9ca3af"/>
+<text x="530.2" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 13:11</text>
 <line x1="930.0" y1="355" x2="930.0" y2="360" stroke="#9ca3af"/>
-<text x="930.0" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 14:31</text>
-<polygon points="80.0,355.0 80.0,161.4 130.9,225.0 176.2,208.7 223.1,325.5 269.5,206.9 316.4,186.4 363.8,165.9 410.4,154.5 457.9,80.2 506.5,80.2 554.5,79.5 599.6,114.5 649.9,111.3 694.2,108.5 740.4,114.5 788.6,245.2 836.6,168.2 882.4,168.2 930.0,123.0 930.0,355.0" fill="#3b82f6" fill-opacity="0.10"/>
-<polyline points="80.0,161.4 130.9,225.0 176.2,208.7 223.1,325.5 269.5,206.9 316.4,186.4 363.8,165.9 410.4,154.5 457.9,80.2 506.5,80.2 554.5,79.5 599.6,114.5 649.9,111.3 694.2,108.5 740.4,114.5 788.6,245.2 836.6,168.2 882.4,168.2 930.0,123.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="930.0" y="377" text-anchor="middle" font-size="11" fill="#6b7280">12-30 14:40</text>
+<polygon points="80.0,355.0 80.0,161.4 128.3,225.0 171.2,208.7 215.7,325.5 259.8,206.9 304.2,186.4 349.2,165.9 393.4,154.5 438.5,80.2 484.6,80.2 530.2,79.5 572.9,114.5 620.6,111.3 662.6,108.5 706.4,114.5 752.2,245.2 797.8,168.2 841.1,168.2 886.3,123.0 930.0,206.6 930.0,355.0" fill="#3b82f6" fill-opacity="0.10"/>
+<polyline points="80.0,161.4 128.3,225.0 171.2,208.7 215.7,325.5 259.8,206.9 304.2,186.4 349.2,165.9 393.4,154.5 438.5,80.2 484.6,80.2 530.2,79.5 572.9,114.5 620.6,111.3 662.6,108.5 706.4,114.5 752.2,245.2 797.8,168.2 841.1,168.2 886.3,123.0 930.0,206.6" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="80.0" cy="161.4" r="2.8" fill="#2563eb"/>
-<circle cx="130.9" cy="225.0" r="2.8" fill="#2563eb"/>
-<circle cx="176.2" cy="208.7" r="2.8" fill="#2563eb"/>
-<circle cx="223.1" cy="325.5" r="2.8" fill="#2563eb"/>
-<circle cx="269.5" cy="206.9" r="2.8" fill="#2563eb"/>
-<circle cx="316.4" cy="186.4" r="2.8" fill="#2563eb"/>
-<circle cx="363.8" cy="165.9" r="2.8" fill="#2563eb"/>
-<circle cx="410.4" cy="154.5" r="2.8" fill="#2563eb"/>
-<circle cx="457.9" cy="80.2" r="2.8" fill="#2563eb"/>
-<circle cx="506.5" cy="80.2" r="2.8" fill="#2563eb"/>
-<circle cx="554.5" cy="79.5" r="2.8" fill="#2563eb"/>
-<circle cx="599.6" cy="114.5" r="2.8" fill="#2563eb"/>
-<circle cx="649.9" cy="111.3" r="2.8" fill="#2563eb"/>
-<circle cx="694.2" cy="108.5" r="2.8" fill="#2563eb"/>
-<circle cx="740.4" cy="114.5" r="2.8" fill="#2563eb"/>
-<circle cx="788.6" cy="245.2" r="2.8" fill="#2563eb"/>
-<circle cx="836.6" cy="168.2" r="2.8" fill="#2563eb"/>
-<circle cx="882.4" cy="168.2" r="2.8" fill="#2563eb"/>
-<circle cx="930.0" cy="123.0" r="2.8" fill="#2563eb"/>
-<circle cx="930.0" cy="123.0" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
-<text x="920.0" y="111.0" text-anchor="end" font-size="12" font-weight="600" fill="#dc2626">最新：1个 = 0.232002 元</text>
+<circle cx="128.3" cy="225.0" r="2.8" fill="#2563eb"/>
+<circle cx="171.2" cy="208.7" r="2.8" fill="#2563eb"/>
+<circle cx="215.7" cy="325.5" r="2.8" fill="#2563eb"/>
+<circle cx="259.8" cy="206.9" r="2.8" fill="#2563eb"/>
+<circle cx="304.2" cy="186.4" r="2.8" fill="#2563eb"/>
+<circle cx="349.2" cy="165.9" r="2.8" fill="#2563eb"/>
+<circle cx="393.4" cy="154.5" r="2.8" fill="#2563eb"/>
+<circle cx="438.5" cy="80.2" r="2.8" fill="#2563eb"/>
+<circle cx="484.6" cy="80.2" r="2.8" fill="#2563eb"/>
+<circle cx="530.2" cy="79.5" r="2.8" fill="#2563eb"/>
+<circle cx="572.9" cy="114.5" r="2.8" fill="#2563eb"/>
+<circle cx="620.6" cy="111.3" r="2.8" fill="#2563eb"/>
+<circle cx="662.6" cy="108.5" r="2.8" fill="#2563eb"/>
+<circle cx="706.4" cy="114.5" r="2.8" fill="#2563eb"/>
+<circle cx="752.2" cy="245.2" r="2.8" fill="#2563eb"/>
+<circle cx="797.8" cy="168.2" r="2.8" fill="#2563eb"/>
+<circle cx="841.1" cy="168.2" r="2.8" fill="#2563eb"/>
+<circle cx="886.3" cy="123.0" r="2.8" fill="#2563eb"/>
+<circle cx="930.0" cy="206.6" r="2.8" fill="#2563eb"/>
+<circle cx="930.0" cy="206.6" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+<text x="920.0" y="194.6" text-anchor="end" font-size="12" font-weight="600" fill="#dc2626">最新：1个 = 0.230049 元</text>
 </svg>
