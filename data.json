@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-30T13:50:52.085507+08:00",
+  "updated_at": "2026-12-30T14:01:06.068753+08:00",
   "unit": "CNY per 1 Divine",
   "server_scope": "POE2 / 国际服 / 赛季",
   "dd373": {
-    "price_per_divine": 0.23220174,
-    "max_ratio": 4.3066,
-    "display": "1个 = 0.232202 元",
+    "price_per_divine": 0.22914757,
+    "max_ratio": 4.364,
+    "display": "1个 = 0.229148 元",
     "stale": false,
-    "last_success_at": "2026-12-30T13:50:52.085507+08:00"
+    "last_success_at": "2026-12-30T14:01:06.068753+08:00"
   },
   "errors": []
 }
